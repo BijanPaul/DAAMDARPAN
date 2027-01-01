@@ -1,0 +1,1031 @@
+/* ==========================================================================
+   Dhaniakhali Kisan Mandi — Drop-in Addon Styles for DaamDarpan Farmer Portal
+   Scoped under .dkm-* classes so it never conflicts with farmer.css.
+   GPU-accelerated: animates only transform & opacity, wrapped in
+   @media (prefers-reduced-motion: no-preference).
+   ========================================================================== */
+
+:root {
+  --dkm-green-950: #0a2819;
+  --dkm-green-900: #0f3b26;
+  --dkm-green-800: #145334;
+  --dkm-green-700: #1a6941;
+  --dkm-green-600: #1e7a48;
+  --dkm-green-500: #22c55e;
+  --dkm-green-100: #e3f4e9;
+  --dkm-green-50: #f1f8f3;
+
+  --dkm-amber-600: #b87b14;
+  --dkm-amber-500: #d99a26;
+  --dkm-amber-400: #f5c156;
+  --dkm-amber-100: #fef4dd;
+
+  --dkm-blue-600: #1f6f8b;
+  --dkm-blue-100: #e4f2f7;
+
+  --dkm-danger-600: #b9382c;
+  --dkm-danger-100: #fcebe9;
+
+  --dkm-slate-900: #16241b;
+  --dkm-slate-700: #34493c;
+  --dkm-slate-500: #556b5d;
+  --dkm-slate-200: #dfe7e1;
+  --dkm-slate-100: #eff3ef;
+
+  --dkm-radius-sm: 10px;
+  --dkm-radius-md: 14px;
+  --dkm-radius-lg: 18px;
+  --dkm-radius-pill: 999px;
+  --dkm-shadow-sm: 0 2px 10px rgba(15, 59, 38, 0.08);
+  --dkm-shadow-md: 0 10px 26px rgba(15, 59, 38, 0.14);
+  --dkm-shadow-lg: 0 16px 38px rgba(15, 59, 38, 0.2);
+}
+
+.dkm-suite {
+  margin: 0 0 22px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--dkm-slate-900);
+}
+
+.dkm-suite *,
+.dkm-suite *::before,
+.dkm-suite *::after {
+  box-sizing: border-box;
+}
+
+.dkm-suite img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Hero Banner with Swaying Paddy SVG
+   ========================================================================== */
+.dkm-hero {
+  position: relative;
+  border-radius: var(--dkm-radius-lg);
+  overflow: hidden;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  background: var(--dkm-green-950);
+  color: #fff;
+  box-shadow: var(--dkm-shadow-md);
+  margin-bottom: 14px;
+}
+
+.dkm-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.84;
+  transform: scale(1.02);
+}
+
+.dkm-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(10, 40, 25, 0.92) 0%,
+    rgba(15, 59, 38, 0.78) 55%,
+    rgba(20, 83, 52, 0.58) 100%
+  );
+}
+
+.dkm-hero-paddy {
+  position: absolute;
+  bottom: -6px;
+  width: 120px;
+  height: 170px;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 2;
+}
+
+.dkm-hero-paddy--left { left: -8px; }
+.dkm-hero-paddy--right { right: -8px; }
+
+.dkm-paddy-stalk {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.dkm-hero-content {
+  position: relative;
+  z-index: 3;
+  padding: 28px 30px 30px;
+  max-width: 720px;
+}
+
+.dkm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--dkm-radius-pill);
+  background: rgba(245, 193, 86, 0.18);
+  border: 1px solid rgba(245, 193, 86, 0.45);
+  color: var(--dkm-amber-400);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.dkm-live-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dkm-green-500);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dkm-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.55);
+  opacity: 0;
+}
+
+.dkm-hero-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+
+.dkm-hero-subtitle {
+  margin: 0 0 20px;
+  font-size: clamp(0.92rem, 1.6vw, 1.05rem);
+  color: rgba(241, 248, 243, 0.92);
+  max-width: 590px;
+  line-height: 1.45;
+}
+
+.dkm-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.dkm-btn-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--dkm-radius-pill);
+  background: var(--dkm-amber-400);
+  color: var(--dkm-green-950);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(245, 193, 86, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.dkm-btn-cta:hover { transform: translateY(-2px); }
+
+.dkm-btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 44%;
+  height: 160%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-22deg) translateX(0);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.dkm-btn-shimmer:hover::after {
+  opacity: 1;
+  transform: skewX(-22deg) translateX(460%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.dkm-btn-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: var(--dkm-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.dkm-btn-refresh:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+.dkm-btn-refresh.is-spinning svg {
+  animation: dkmSpin 0.65s ease;
+}
+
+/* ==========================================================================
+   Live Mandi Ticker
+   ========================================================================== */
+.dkm-ticker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 14px;
+  border-radius: var(--dkm-radius-md);
+  background: var(--dkm-green-900);
+  color: #eff7f1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 12px;
+}
+
+.dkm-ticker::-webkit-scrollbar { display: none; }
+
+.dkm-ticker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dkm-amber-400);
+  white-space: nowrap;
+  padding-right: 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dkm-ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.dkm-ticker-item {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.dkm-ticker-delta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--dkm-radius-pill);
+}
+
+.dkm-ticker-delta--up { background: rgba(34, 197, 94, 0.22); color: #86efac; }
+.dkm-ticker-delta--down { background: rgba(248, 113, 113, 0.22); color: #fca5a5; }
+
+.dkm-flash-host {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.dkm-flash-host::before {
+  content: "";
+  position: absolute;
+  inset: -2px -6px;
+  border-radius: 6px;
+  background: rgba(34, 197, 94, 0.28);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dkm-flash-host.is-flashing::before { animation: dkmPriceFlash 0.85s ease-out; }
+.dkm-flash-host.is-flashing-down::before {
+  background: rgba(239, 68, 68, 0.24);
+  animation: dkmPriceFlash 0.85s ease-out;
+}
+
+/* ==========================================================================
+   Sticky Quick Market-Filter Pill Tabs
+   ========================================================================== */
+.dkm-filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 10px 0;
+  margin-bottom: 14px;
+}
+
+.dkm-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--dkm-radius-pill);
+  background: #ffffff;
+  border: 1px solid var(--dkm-slate-200);
+  box-shadow: var(--dkm-shadow-sm);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dkm-tabs::-webkit-scrollbar { display: none; }
+
+.dkm-tab-indicator {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: calc(100% - 10px);
+  width: 140px;
+  border-radius: var(--dkm-radius-pill);
+  background: var(--dkm-green-800);
+  box-shadow: 0 4px 12px rgba(20, 83, 52, 0.26);
+  transform: translateX(5px);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dkm-tab {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  color: var(--dkm-slate-700);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: var(--dkm-radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.22s ease;
+}
+
+.dkm-tab.is-active { color: #ffffff; }
+
+/* ==========================================================================
+   Snapshot Grid (Stats + Pure CSS Animated Weather Widget)
+   ========================================================================== */
+.dkm-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dkm-stats-card {
+  background: #fff;
+  border: 1px solid var(--dkm-slate-200);
+  border-radius: var(--dkm-radius-lg);
+  padding: 18px;
+  box-shadow: var(--dkm-shadow-sm);
+}
+
+.dkm-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dkm-green-600);
+  margin-bottom: 3px;
+}
+
+.dkm-heading {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--dkm-green-950);
+}
+
+.dkm-sub {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  color: var(--dkm-slate-500);
+}
+
+.dkm-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dkm-stat {
+  background: var(--dkm-green-50);
+  border: 1px solid var(--dkm-slate-200);
+  border-radius: var(--dkm-radius-md);
+  padding: 12px 14px;
+  transition: transform 0.22s ease;
+}
+
+.dkm-stat:hover { transform: translateY(-3px); }
+
+.dkm-stat-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--dkm-slate-500);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dkm-stat-val {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--dkm-green-950);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.dkm-stat-sub {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--dkm-green-700);
+}
+
+/* Weather Card */
+.dkm-weather {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--dkm-radius-lg);
+  padding: 18px;
+  background: linear-gradient(155deg, #164e34 0%, #0f3b26 62%, #1c5a6c 100%);
+  color: #fff;
+  box-shadow: var(--dkm-shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dkm-weather-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.dkm-weather-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dkm-amber-400);
+}
+
+.dkm-weather-loc {
+  margin: 2px 0 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.dkm-weather-visual {
+  position: relative;
+  width: 84px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.dkm-sun-scene {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  width: 38px;
+  height: 38px;
+}
+
+.dkm-sun-core {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe08a, #f5a623);
+  box-shadow: 0 0 14px rgba(245, 193, 86, 0.65);
+}
+
+.dkm-sun-rays {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px dashed rgba(255, 226, 138, 0.85);
+}
+
+.dkm-cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.dkm-cloud::before,
+.dkm-cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.dkm-cloud--front {
+  bottom: 8px;
+  left: 4px;
+  width: 46px;
+  height: 16px;
+}
+
+.dkm-cloud--front::before { width: 22px; height: 22px; top: -11px; left: 7px; }
+.dkm-cloud--front::after { width: 16px; height: 16px; top: -7px; right: 7px; }
+
+.dkm-cloud--back {
+  bottom: 20px;
+  left: 28px;
+  width: 32px;
+  height: 11px;
+  opacity: 0.72;
+}
+
+.dkm-cloud--back::before { width: 14px; height: 14px; top: -7px; left: 5px; }
+.dkm-cloud--back::after { width: 11px; height: 11px; top: -5px; right: 5px; }
+
+.dkm-weather.is-cloudy .dkm-sun-scene { opacity: 0.7; transform: scale(0.92); }
+.dkm-weather.is-humid .dkm-cloud { background: rgba(226, 240, 246, 0.95); }
+
+.dkm-weather-temp {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dkm-weather-cond {
+  font-size: 0.85rem;
+  color: rgba(241, 248, 243, 0.9);
+  margin-left: 8px;
+}
+
+.dkm-weather-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--dkm-radius-sm);
+  background: rgba(255, 255, 255, 0.11);
+  font-size: 0.78rem;
+}
+
+.dkm-weather-metrics span { display: block; font-size: 0.66rem; text-transform: uppercase; opacity: 0.78; }
+.dkm-weather-tip {
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgba(255, 243, 214, 0.95);
+  border-left: 3px solid var(--dkm-amber-400);
+  padding-left: 8px;
+}
+
+/* ==========================================================================
+   3-Market Comparison Bar Chart & Table
+   ========================================================================== */
+.dkm-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dkm-compare.is-hidden { display: none; }
+
+.dkm-panel {
+  background: #fff;
+  border: 1px solid var(--dkm-slate-200);
+  border-radius: var(--dkm-radius-lg);
+  padding: 18px;
+  box-shadow: var(--dkm-shadow-sm);
+}
+
+.dkm-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dkm-panel-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--dkm-green-950);
+}
+
+.dkm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dkm-slate-700);
+}
+
+.dkm-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.dkm-swatch { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+.dkm-swatch--dhaniakhali { background: #1a6941; }
+.dkm-swatch--habra { background: #d99a26; }
+.dkm-swatch--howrah { background: #1f6f8b; }
+
+.dkm-bar-chart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+  min-height: 220px;
+  padding: 18px 4px 8px;
+  border-bottom: 2px solid var(--dkm-slate-200);
+  background-image: linear-gradient(to top, rgba(203, 216, 207, 0.35) 1px, transparent 1px);
+  background-size: 100% 25%;
+}
+
+.dkm-chart-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.dkm-chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  height: 165px;
+  width: 100%;
+}
+
+.dkm-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  flex: 1;
+  max-width: 24px;
+}
+
+.dkm-bar-val {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--dkm-slate-700);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 3px;
+  white-space: nowrap;
+}
+
+.dkm-bar-fill {
+  width: 100%;
+  border-radius: 5px 5px 2px 2px;
+  transform-origin: bottom center;
+  transform: scaleY(1);
+}
+
+.dkm-bar-fill--dhaniakhali { background: linear-gradient(180deg, #258d58, #1a6941); }
+.dkm-bar-fill--habra { background: linear-gradient(180deg, #f5c156, #d99a26); }
+.dkm-bar-fill--howrah { background: linear-gradient(180deg, #3b96b5, #1f6f8b); }
+
+.dkm-chart-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dkm-slate-900);
+  text-align: center;
+}
+
+.dkm-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.dkm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  min-width: 400px;
+}
+
+.dkm-table th {
+  text-align: left;
+  padding: 8px 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--dkm-slate-500);
+  border-bottom: 2px solid var(--dkm-slate-200);
+}
+
+.dkm-table td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--dkm-slate-100);
+  font-variant-numeric: tabular-nums;
+}
+
+.dkm-table tr:last-child td { border-bottom: none; }
+.dkm-best-rate { font-weight: 800; color: var(--dkm-green-800); }
+
+.dkm-best-badge {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: var(--dkm-radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.dkm-best-badge--dhaniakhali { background: var(--dkm-green-100); color: var(--dkm-green-800); }
+.dkm-best-badge--habra { background: var(--dkm-amber-100); color: var(--dkm-amber-600); }
+.dkm-best-badge--howrah { background: var(--dkm-blue-100); color: var(--dkm-blue-600); }
+
+/* ==========================================================================
+   Crop Rate Cards & Regional Market Cards
+   ========================================================================== */
+.dkm-crops-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.dkm-crop-card,
+.dkm-market-card {
+  background: #fff;
+  border: 1px solid var(--dkm-slate-200);
+  border-radius: var(--dkm-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--dkm-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+}
+
+.dkm-crop-card:hover,
+.dkm-market-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--dkm-shadow-lg);
+}
+
+.dkm-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1b4332, #2d6a4f);
+}
+
+.dkm-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dkm-crop-card:hover .dkm-media img,
+.dkm-market-card:hover .dkm-media img {
+  transform: scale(1.06);
+}
+
+.dkm-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: var(--dkm-radius-pill);
+  background: rgba(15, 59, 38, 0.86);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.dkm-delta-pill {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 8px;
+  border-radius: var(--dkm-radius-pill);
+  font-size: 0.68rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.dkm-delta-pill--up { background: var(--dkm-green-100); color: var(--dkm-green-800); }
+.dkm-delta-pill--down { background: var(--dkm-danger-100); color: var(--dkm-danger-600); }
+
+.dkm-card-body {
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.dkm-card-body h4 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--dkm-green-950);
+  line-height: 1.25;
+}
+
+.dkm-bn {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--dkm-slate-500);
+}
+
+.dkm-price {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--dkm-green-800);
+  font-variant-numeric: tabular-nums;
+}
+
+.dkm-unit { font-size: 0.72rem; color: var(--dkm-slate-500); font-weight: 600; }
+
+.dkm-card-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--dkm-slate-100);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--dkm-slate-500);
+}
+
+.dkm-markets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dkm-market-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  border: none;
+  background: var(--dkm-green-50);
+  color: var(--dkm-green-800);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: var(--dkm-radius-pill);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.dkm-market-btn:hover {
+  background: var(--dkm-green-800);
+  color: #fff;
+  transform: translateX(3px);
+}
+
+/* Skeleton Loader */
+.dkm-skeleton {
+  background: #fff;
+  border: 1px solid var(--dkm-slate-200);
+  border-radius: var(--dkm-radius-lg);
+  overflow: hidden;
+  padding-bottom: 12px;
+}
+
+.dkm-skel-box {
+  position: relative;
+  overflow: hidden;
+  background: #e5ece7;
+}
+
+.dkm-skel-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.65), rgba(255,255,255,0));
+  transform: translateX(-100%);
+}
+
+.dkm-skel-media { aspect-ratio: 16 / 10; margin-bottom: 10px; }
+.dkm-skel-line { height: 12px; border-radius: 6px; margin: 0 12px 8px; }
+.dkm-skel-line--sm { width: 55%; }
+
+/* ==========================================================================
+   GPU-Accelerated Animations (prefers-reduced-motion: no-preference)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .dkm-eyebrow { animation: dkmFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .dkm-hero-title { animation: dkmFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+  .dkm-hero-subtitle { animation: dkmFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+  .dkm-hero-actions { animation: dkmFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+
+  .dkm-paddy-stalk--a { animation: dkmSwayA 4.8s ease-in-out infinite; }
+  .dkm-paddy-stalk--b { animation: dkmSwayB 5.6s ease-in-out infinite; }
+
+  .dkm-live-dot::after { animation: dkmPulse 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+  .dkm-card-reveal { animation: dkmCardReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .dkm-bar-fill.is-animating { animation: dkmBarGrow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  .dkm-sun-rays { animation: dkmSunRotate 16s linear infinite; }
+  .dkm-cloud--front { animation: dkmCloudDrift 7s ease-in-out infinite; }
+  .dkm-cloud--back { animation: dkmCloudDrift 9.5s ease-in-out infinite reverse; }
+  .dkm-skel-box::after { animation: dkmShimmer 1.1s ease-in-out infinite; }
+}
+
+@keyframes dkmFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dkmSwayA {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes dkmSwayB {
+  0%, 100% { transform: rotate(3deg); }
+  50% { transform: rotate(-3.5deg); }
+}
+
+@keyframes dkmPulse {
+  0% { opacity: 0.75; transform: scale(0.9); }
+  70%, 100% { opacity: 0; transform: scale(2.1); }
+}
+
+@keyframes dkmCardReveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dkmBarGrow {
+  from { opacity: 0.3; transform: scaleY(0); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes dkmSunRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dkmCloudDrift {
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(7px); }
+}
+
+@keyframes dkmPriceFlash {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes dkmShimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes dkmSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .dkm-crops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dkm-overview,
+  .dkm-compare { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .dkm-markets-grid { grid-template-columns: 1fr; }
+  .dkm-hero-paddy { width: 88px; height: 125px; opacity: 0.55; }
+  .dkm-hero-content { padding: 22px 18px 24px; }
+  .dkm-tabs { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .dkm-crops-grid { grid-template-columns: 1fr; }
+  .dkm-tab { font-size: 0.76rem; padding: 7px 11px; }
+}
