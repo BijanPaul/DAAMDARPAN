@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #10151f; background: #f4f8f9; }
+#loader { position: fixed; inset: 0; z-index: 10; background: #0a1126; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; transition: opacity .6s; }
+#loader.done { opacity: 0; pointer-events: none; }
+.word { font: 800 clamp(40px, 8vw, 84px)/1.2 Sora, system-ui, sans-serif; color: #fff; animation: rise .8s ease-out; }
+.word span { color: #35ddb0; }
+.track { width: min(260px, 60vw); height: 5px; border-radius: 3px; background: #1c2850; overflow: hidden; }
+.track i { display: block; height: 100%; background: linear-gradient(90deg, #8c7bff, #35ddb0); animation: fill 2.4s ease-in-out forwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fill { from { width: 0; } to { width: 100%; } }
+
+.page { display: flex; overflow: hidden; }
+.hero { flex: 0 0 776px; position: relative; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+main { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.box { width: 100%; max-width: 440px; background: #fff; border-radius: 20px; padding: 20px 32px; box-shadow: 0 10px 34px rgba(16, 40, 60, .12); }
+.brand { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.brand strong { display: block; font: 800 30px/1.2 Sora, system-ui, sans-serif; }
+.brand span { color: #4b5563; font-size: 13px; }
+h1 { text-align: center; font-size: 22px; margin: 22px 0 2px; }
+.sub { text-align: center; margin: 0 0 14px; color: #4b5563; font-size: 14px; }
+fieldset { border: 0; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+.pill { position: relative; cursor: pointer; }
+.pill input { position: absolute; opacity: 0; }
+.pill span { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 20px; border: 1px solid #a9d3cb; background: #eef8f6; color: #15695c; font-weight: 600; font-size: 14px; }
+.pill input:checked + span { background: #1b7a6b; border-color: #1b7a6b; color: #fff; }
+.pill input:focus-visible + span { outline: 3px solid #5142d6; }
+svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.field { display: flex; align-items: center; gap: 10px; border: 1px solid #c3ccd5; border-radius: 9px; padding: 0 12px; margin-bottom: 12px; color: #6b7280; }
+.field:focus-within { border-color: #1b7a6b; box-shadow: 0 0 0 2px #bfe3dc; }
+.field input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 13px 0; font-size: 15px; background: none; }
+#eye { background: none; border: 0; padding: 8px 0 8px 8px; color: #6b7280; cursor: pointer; }
+.link { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 14px; font-weight: 600; color: #15695c; cursor: pointer; }
+.right { display: block; margin: -4px 0 12px auto; }
+.primary, .secondary { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; border-radius: 9px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; }
+.primary { background: #1b7a6b; border: 0; color: #fff; }
+.secondary { border: 1px solid #1b7a6b; color: #15695c; }
+.msg { min-height: 20px; margin: 8px 0 0; text-align: center; font-size: 14px; }
+.bad { color: #c22f2f; } .good { color: #177245; }
+.or { display: flex; align-items: center; gap: 12px; color: #6b7280; margin: 6px 0 12px; }
+.or::before, .or::after { content: ''; flex: 1; border-top: 1px solid #dde3ea; }
+.foot { text-align: center; margin: 14px 0 0; color: #4b5563; }
+.demo { text-align: center; margin: 8px 0 0; font-size: 12px; color: #6b7280; }
+[hidden] { display: none !important; }
+
+/* Narrow windows: picture on top, login box below. */
+html.phone .page { display: block; overflow: visible; }
+html.phone .hero img { position: static; display: block; height: auto; }
+html.phone main { padding: 16px; }
+html.phone .box { padding: 22px 18px; margin: 0 auto; }
+@media (prefers-reduced-motion: reduce) { .word, .track i { animation: none; } .track i { width: 100%; } }
+html:not(.phone) body { min-height: 100vh; display: flex; align-items: center; }

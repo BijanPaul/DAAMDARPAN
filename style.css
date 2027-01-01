@@ -1,0 +1,55 @@
+:root { --navy:#0a1126; --bg:#f4f6fb; --card:#fff; --line:#dfe3f0; --text:#141a33; --muted:#5a6282; --violet:#5142d6; --teal:#0a7a8c; --mint:#35ddb0; --red:#c22f2f; --green:#177245; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; display: flex; min-height: 100vh; }
+.side { width: 220px; flex: none; background: var(--navy); padding: 18px 12px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 18px; text-decoration: none; margin-bottom: 22px; }
+nav a { display: block; padding: 11px 12px; border-radius: 8px; color: #b9c2ec; text-decoration: none; }
+nav a:hover, nav a[aria-current] { background: #1c2850; color: #fff; }
+nav a[aria-current] { box-shadow: inset 0 0 0 1px var(--mint); }
+main { flex: 1; min-width: 0; padding: 24px; max-width: 1100px; }
+header h1 { margin: 0; font-size: 28px; } header p { margin: 4px 0 20px; color: var(--muted); }
+h2 { font-size: 17px; margin: 0 0 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.stat span { display: block; color: var(--muted); font-size: 13px; } .stat strong { font-size: 28px; color: var(--violet); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.tile { background: linear-gradient(135deg, #5142d6, #0a7a8c); color: #fff; text-decoration: none; border-radius: 14px; padding: 22px; }
+.tile b { display: block; font-size: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 14px; }
+label { display: block; margin-bottom: 12px; color: var(--muted); font-size: 13px; }
+input, select { display: block; width: 100%; margin-top: 4px; padding: 10px; font-size: 15px; color: var(--text); background: #fff; border: 1px solid #b8bfd8; border-radius: 8px; }
+button { padding: 11px 18px; min-height: 44px; font-size: 15px; font-weight: 600; border: 0; border-radius: 8px; background: var(--violet); color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; }
+.msg { min-height: 22px; margin-top: 8px; }
+.bad { color: var(--red); } .good { color: var(--green); }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+td a { color: var(--violet); font-weight: 600; }
+.label { text-align: center; margin-top: 12px; } .label strong { display: block; margin: 0 auto 8px; }
+.search { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .search label { flex: 1 1 200px; margin: 0; }
+.bar { height: 14px; border-radius: 7px; margin: 4px 0 12px; background: linear-gradient(90deg, #5142d6, #17b89e); }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { border-left: 3px solid var(--mint); padding: 0 0 18px 16px; }
+.timeline img { display: block; max-width: 180px; border-radius: 8px; margin-top: 6px; }
+.phone { max-width: 430px; margin: 0 auto; }
+.actions { display: grid; gap: 12px; margin-bottom: 14px; }
+#reader { width: 100%; }
+.result { text-align: center; } .badge { font-size: 22px; font-weight: 800; }
+.result dl { text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; } .result dt { color: var(--muted); } .result dd { margin: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  body { display: block; }
+  .side { width: auto; padding: 12px; } .brand { margin-bottom: 8px; }
+  nav { display: flex; overflow-x: auto; gap: 4px; } nav a { flex: none; }
+  main { padding: 16px; }
+}
+@media print {
+  body * { visibility: hidden; }
+  .label, .label * { visibility: visible; }
+  .label { position: absolute; top: 0; left: 0; right: 0; } #print { display: none; }
+}
+
+#qrBox { width: 220px; margin: 0 auto 8px; }
